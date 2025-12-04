@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  /* PRIMARY — Nomi Blue */
+  --color-primary-50: #F0F7FF;
+  --color-primary-100: #D9EBFF;
+  --color-primary-200: #B0D4FF;
+  --color-primary-300: #7AB8FF;
+  --color-primary-400: #459BFF;
+  --color-primary-500: #187DFF;
+  --color-primary-600: #0F61DB;
+  --color-primary-700: #0B49AE;
+  --color-primary-800: #07337A;
+  --color-primary-900: #041E4D;
+
+  /* SECONDARY — Coral Orange */
+  --color-secondary-50: #FFF4F1;
+  --color-secondary-100: #FFE3DB;
+  --color-secondary-200: #FFC1B1;
+  --color-secondary-300: #FF957D;
+  --color-secondary-400: #FF6A4A;
+  --color-secondary-500: #FF4727;
+  --color-secondary-600: #DB351B;
+  --color-secondary-700: #B72713;
+  --color-secondary-800: #931E0F;
+  --color-secondary-900: #6C1309;
+
+  /* NEUTRALS — UI / Dashboard */
+  --color-neutral-50: #F9FAFB;
+  --color-neutral-100: #F3F4F6;
+  --color-neutral-200: #E5E7EB;
+  --color-neutral-300: #D1D5DB;
+  --color-neutral-400: #9CA3AF;
+  --color-neutral-500: #6B7280;
+  --color-neutral-600: #4B5563;
+  --color-neutral-700: #374151;
+  --color-neutral-800: #1F2937;
+  --color-neutral-900: #111827;
+
+  /* STATUS COLORS */
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #3B82F6;
+
+  /* BACKGROUND COLORS */
+  --color-background-main: #FFFFFF;
+  --color-background-secondary: #F1F5FB;
+  --color-background-alt: #E1E9F5;
+  --color-background-dark: #0F1625;
+
+  /* CHART COLORS */
+  --color-chart-1: #187DFF;
+  --color-chart-2: #FF6A4A;
+  --color-chart-3: #22C55E;
+  --color-chart-4: #F59E0B;
+  --color-chart-5: #6366F1;
+  --color-chart-6: #EC4899;
+}
