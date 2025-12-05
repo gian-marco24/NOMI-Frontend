@@ -21,6 +21,8 @@ export const errorHandler = {
           return 'No existe una cuenta con este correo electrónico';
         case 'auth/wrong-password':
           return 'La contraseña es incorrecta';
+        case 'auth/invalid-credential':
+          return 'El Correo o la contraseña son incorrectos';
         case 'auth/too-many-requests':
           return 'Demasiados intentos fallidos. Intenta de nuevo más tarde';
         case 'auth/network-request-failed':

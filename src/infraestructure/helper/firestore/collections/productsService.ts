@@ -43,7 +43,7 @@ export const productsService = {
   /**
    * Crea un nuevo producto
    */
-  async createProduct(productData: Omit<Product, 'id' | 'createdAt' | 'updatedAt'>): Promise<string> {
+  async createProduct(productData: Omit<Product, 'id'>): Promise<string> {
     return firestoreService.createDocument('products', productData);
   },
 

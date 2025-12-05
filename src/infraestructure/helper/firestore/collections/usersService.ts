@@ -3,11 +3,11 @@ import { Timestamp } from 'firebase/firestore';
 
 export interface User {
   id: string;
-  name: string;
+  username: string;
   email: string;
-  role: 'customer' | 'admin' | 'merchant';
+  role: 'user' | 'admin' | 'employee';
   photoURL?: string;
-  createdAt: Timestamp;
+  createdAt?: Timestamp;
   updatedAt?: Timestamp;
 }
 

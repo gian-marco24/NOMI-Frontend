@@ -1,10 +1,15 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { UtensilsCrossed, Search, User, Heart, Menu, X, MapPin } from 'lucide-react';
+import { useAuth } from '../../../infraestructure/context';
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const { user } = useAuth()
+
+  console.log(user)
   
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -35,16 +40,16 @@ const Navbar = () => {
                 <MapPin className="w-4 h-4 text-secondary-500" />
                 <span className="text-sm font-medium">Buenos Aires</span>
               </div>
-              <button className="p-2 hover:bg-neutral-100 rounded-full transition-colors">
+              <button className="cursor-pointer p-2 hover:bg-neutral-100 rounded-full transition-colors">
                 <Search className="w-5 h-5 text-neutral-600" />
               </button>
-              <button className="p-2 hover:bg-neutral-100 rounded-full transition-colors">
+              <button className="cursor-pointer p-2 hover:bg-neutral-100 rounded-full transition-colors">
                 <Heart className="w-5 h-5 text-neutral-600" />
               </button>
-              <button className="p-2 hover:bg-neutral-100 rounded-full transition-colors">
+              <Link to="/profile" className="p-2 hover:bg-neutral-100 rounded-full transition-colors">
                 <User className="w-5 h-5 text-neutral-600" />
-              </button>
-              <button className="relative bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg transition-colors font-medium">
+              </Link>
+              <button className="relative cursor-pointer bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg transition-colors font-medium">
                 Mi Pedido
                 <span className="absolute -top-2 -right-2 w-5 h-5 bg-secondary-500 text-white text-xs rounded-full flex items-center justify-center">2</span>
               </button>

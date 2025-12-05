@@ -58,7 +58,7 @@ export const ordersService = {
   /**
    * Crea una nueva orden
    */
-  async createOrder(orderData: Omit<Order, 'id' | 'createdAt' | 'updatedAt'>): Promise<string> {
+  async createOrder(orderData: Omit<Order, 'id'>): Promise<string> {
     return firestoreService.createDocument('orders', orderData);
   },
 

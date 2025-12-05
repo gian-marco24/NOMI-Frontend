@@ -53,7 +53,7 @@ export const paymentsService = {
   /**
    * Crea un nuevo pago
    */
-  async createPayment(paymentData: Omit<Payment, 'id' | 'createdAt'>): Promise<string> {
+  async createPayment(paymentData: Omit<Payment, 'id'>): Promise<string> {
     return firestoreService.createDocument('payments', paymentData);
   },
 
