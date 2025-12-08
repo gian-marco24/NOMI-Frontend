@@ -1,18 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { onAuthStateChanged, type User, signOut } from "firebase/auth";
+import { onAuthStateChanged, type User as FirebaseUser, signOut } from "firebase/auth";
+import type { AppUser, User } from "../Types/User";
 import { doc, onSnapshot } from "firebase/firestore";
 import { auth, db } from "../firebase/config";
 import { AuthContext } from "./authC";
 
-interface AppUser {
-  username: string
-  email: string
-  role: 'user' | 'admin' | 'employee'
-  photoURL?: string
-}
-
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
+  const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
   const [appUser, setAppUser] = useState<AppUser | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
 
@@ -44,7 +38,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             username: userData.username,
             email: userData.email,
             role: userData.role,
-            photoURL: userData?.photoURL
+            photoURL: userData?.photoURL,
+            phone: userData?.phone,
+            phoneVerified: userData?.phoneVerified,
+            address: userData?.address
           });
         } else {
           console.error("Documento del usuario no existe en Firestore");
@@ -71,10 +68,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  // Combinar datos de Firebase Auth y Firestore
-  const user = firebaseUser && appUser
-    ? { ...firebaseUser, ...appUser }
-    : firebaseUser;
+  // Combinar datos de Firebase Auth y Firestore de forma correcta
+  const user: User | null = firebaseUser && appUser
+    ? { ...firebaseUser, ...appUser } as User
+    : null;
 
   return (
     <AuthContext.Provider value={{ user, authLoading, logout }}>

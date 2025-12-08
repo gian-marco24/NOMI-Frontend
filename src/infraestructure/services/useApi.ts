@@ -16,7 +16,7 @@ export interface ApiCallOptions {
   url: string;
   query?: Record<string, unknown>;
   pathParam?: string;
-  body?: Body;
+  body?: Body | FormData;
   headers?: AxiosHeaders;
 }
 

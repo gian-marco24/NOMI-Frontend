@@ -2,17 +2,35 @@ import toast, { type ToastPosition } from 'react-hot-toast';
 import type { CSSProperties } from 'react';
 
 /**
+ * Detecta si el dispositivo es móvil
+ */
+const isMobile = (): boolean => {
+  return window.innerWidth < 768; // Tailwind's md breakpoint
+};
+
+/**
+ * Obtiene la posición adaptativa según el dispositivo
+ */
+const getAdaptivePosition = (defaultPosition?: ToastPosition): ToastPosition => {
+  if (isMobile()) {
+    return 'top-right';
+  }
+  return defaultPosition || 'bottom-right';
+};
+
+/**
  * Servicio de alertas usando react-hot-toast
  * Proporciona métodos para mostrar diferentes tipos de notificaciones
+ * Las alertas se muestran en top-right en móviles y bottom-right en desktop
  */
 export const alertService = {
   /**
    * Muestra un mensaje de éxito
    */
-  success(message: string, duration = 4000, position: ToastPosition = 'bottom-right'): string {
+  success(message: string, duration = 4000, position?: ToastPosition): string {
     return toast.success(message, {
       duration,
-      position,
+      position: getAdaptivePosition(position),
       style: {
         background: '#10b981',
         color: '#fff',
@@ -29,10 +47,10 @@ export const alertService = {
   /**
    * Muestra un mensaje de error
    */
-  error(message: string, duration = 4000, position: ToastPosition = 'bottom-right'): string {
+  error(message: string, duration = 4000, position?: ToastPosition): string {
     return toast.error(message, {
       duration,
-      position,
+      position: getAdaptivePosition(position),
       style: {
         background: '#ef4444',
         color: '#fff',
@@ -49,10 +67,10 @@ export const alertService = {
   /**
    * Muestra un mensaje de información
    */
-  info(message: string, duration = 4000, position: ToastPosition = 'bottom-right'): string {
+  info(message: string, duration = 4000, position?: ToastPosition): string {
     return toast(message, {
       duration,
-      position,
+      position: getAdaptivePosition(position),
       icon: 'ℹ️',
       style: {
         background: '#3b82f6',
@@ -66,10 +84,10 @@ export const alertService = {
   /**
    * Muestra un mensaje de advertencia
    */
-  warning(message: string, duration = 4000, position: ToastPosition = 'bottom-right'): string {
+  warning(message: string, duration = 4000, position?: ToastPosition): string {
     return toast(message, {
       duration,
-      position,
+      position: getAdaptivePosition(position),
       icon: '⚠️',
       style: {
         background: '#f59e0b',
@@ -83,9 +101,9 @@ export const alertService = {
   /**
    * Muestra un mensaje de carga
    */
-  loading(message: string, position: ToastPosition = 'bottom-right'): string {
+  loading(message: string, position?: ToastPosition): string {
     return toast.loading(message, {
-      position,
+      position: getAdaptivePosition(position),
       style: {
         borderRadius: '8px',
         padding: '16px'
@@ -112,9 +130,6 @@ export const alertService = {
    * );
    * ```
    */
-  /**
-  * Maneja una promesa mostrando estados de loading, success y error
-  */
   promise<T>(
     promise: Promise<T>,
     messages: {
@@ -142,7 +157,7 @@ export const alertService = {
         }
       },
       {
-        position: options?.position || 'bottom-right',
+        position: getAdaptivePosition(options?.position),
         style: {
           borderRadius: '8px',
           padding: '16px'
@@ -237,7 +252,7 @@ export const alertService = {
   ): string {
     return toast(message, {
       duration: options?.duration || 4000,
-      position: options?.position || 'top-right',
+      position: getAdaptivePosition(options?.position),
       icon: options?.icon,
       style: {
         borderRadius: '8px',

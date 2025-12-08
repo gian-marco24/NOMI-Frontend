@@ -9,8 +9,6 @@ const Navbar = () => {
 
   const { user } = useAuth()
 
-  console.log(user)
-  
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll);
@@ -30,8 +28,14 @@ const Navbar = () => {
               <nav className="hidden md:flex space-x-6">
                 <Link to="/" className="text-neutral-700 hover:text-primary-600 transition-colors font-medium">Inicio</Link>
                 <Link to="/menu" className="text-neutral-700 hover:text-primary-600 transition-colors font-medium">Menú</Link>
-                <Link to="/login" className="text-neutral-700 hover:text-primary-600 transition-colors font-medium">Iniciar Sesion</Link>
-                <Link to="/register" className="text-neutral-700 hover:text-primary-600 transition-colors font-medium">Registrarse</Link>
+                {user ? (
+                  <Link to="/profile" className="text-neutral-700 hover:text-primary-600 transition-colors font-medium">Perfil</Link>
+                ) : (
+                  <div className='space-x-6'>
+                    <Link to="/login" className="text-neutral-700 hover:text-primary-600 transition-colors font-medium">Iniciar Sesion</Link>
+                    <Link to="/register" className="text-neutral-700 hover:text-primary-600 transition-colors font-medium">Registrarse</Link>
+                  </div>
+                )}
               </nav>
             </div>
 
@@ -59,19 +63,26 @@ const Navbar = () => {
               {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
-        </div>
+        </div >
 
         {menuOpen && (
           <div className="md:hidden bg-white border-t">
             <nav className="px-4 py-4 space-y-3">
-              <Link to="#" className="block py-2 text-neutral-700 hover:text-primary-600">Inicio</Link>
-              <Link to="#" className="block py-2 text-neutral-700 hover:text-primary-600">Menú</Link>
-              <Link to="#" className="block py-2 text-neutral-700 hover:text-primary-600">Iniciar Sesion</Link>
-              <Link to="#" className="block py-2 text-neutral-700 hover:text-primary-600">Registrarse</Link>
+              <Link onClick={() => setMenuOpen(false)} to="/" className="block py-2 text-neutral-700 hover:text-primary-600">Inicio</Link>
+              <Link onClick={() => setMenuOpen(false)} to="/menu" className="block py-2 text-neutral-700 hover:text-primary-600">Menú</Link>
+              {user ? (
+                <Link onClick={() => setMenuOpen(false)} to="/profile" className="block py-2 text-neutral-700 hover:text-primary-600">Perfil</Link>
+              ) : (
+                <div className='space-y-3'>
+                  <Link onClick={() => setMenuOpen(false)} to="/login" className="block py-2 text-neutral-700 hover:text-primary-600">Iniciar Sesion</Link>
+                  <Link onClick={() => setMenuOpen(false)} to="/register" className="block py-2 text-neutral-700 hover:text-primary-600">Registrarse</Link>
+                </div>
+              )}
             </nav>
           </div>
-        )}
-      </header>
+        )
+        }
+      </header >
     </>
   )
 }

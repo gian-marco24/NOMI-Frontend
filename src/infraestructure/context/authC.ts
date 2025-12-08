@@ -1,8 +1,8 @@
 import { createContext } from "react";
-import type { User } from "firebase/auth";
+import type { User } from "../Types/User";
 
 export interface AuthContextProps {
-  user: (User) | null;
+  user: User | null
   authLoading: boolean;
   logout: () => Promise<void>;
 }
