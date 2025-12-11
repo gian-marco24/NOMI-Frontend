@@ -1,6 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
 @theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   /* PRIMARY — Nomi Blue */
   --color-primary-50: #F0F7FF;
   --color-primary-100: #D9EBFF;
@@ -56,4 +58,20 @@
   --color-chart-4: #F59E0B;
   --color-chart-5: #6366F1;
   --color-chart-6: #EC4899;
+}
+
+:root {
+  font-family: var(--font-sans);
+}
+
+@layer base {
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield; /* Para Firefox */
+  }
 }

@@ -1,17 +1,5 @@
 import { firestoreService } from '../firestoreService';
-import { Timestamp } from 'firebase/firestore';
-
-export interface Product {
-  id: string;
-  name: string;
-  description: string;
-  price: number;
-  imageUrl: string;
-  stock: number;
-  category: string;
-  createdAt: Timestamp;
-  updatedAt?: Timestamp;
-}
+import type { Product } from '../../../Types/Products';
 
 export const productsService = {
   /**

@@ -1,20 +1,27 @@
 import { Routes, Route } from 'react-router-dom'
 import { PrivateRoutes } from './PrivateRoutes'
 import { PublicRoutes } from './PublicRoutes'
+import { AdminRoutes } from './AdminRoutes'
 
 import { LandingScreen } from "../features/landing/page/LandingScreen"
+import { MenuScreen } from '../features/products/pages/MenuScreen'
 
 import { LoginScreen } from '../features/auth/pages/LoginScreen'
 import { RegisterScreen } from '../features/auth/pages/RegisterScreen'
 
 import { ProfileScreen } from '../features/users/pages/ProfileScreen'
 
+import { ProductsScreen } from '../features/admin/products/pages/ProductsScreen'
+import { NewProductScreen } from '../features/admin/products/pages/NewProductScreen'
+import { ProductDetailScreen } from '../features/admin/products/pages/ProductDetailScreen'
+import { EditProductScreen } from '../features/admin/products/pages/EditProductScreen'
+
 export const AppRouter = () => {
   return (
     <>
       <Routes>
         <Route path='/' element={<LandingScreen />} />
-
+        <Route path='/menu' element={<MenuScreen />} />
 
         <Route element={<PublicRoutes />} >
           <Route path='/login' element={<LoginScreen />} />
@@ -23,6 +30,13 @@ export const AppRouter = () => {
 
         <Route element={<PrivateRoutes />} >
           <Route path='/profile' element={<ProfileScreen />} />
+        </Route>
+
+        <Route element={<AdminRoutes />} >
+          <Route path='/products' element={<ProductsScreen />} />
+          <Route path='/product/new' element={<NewProductScreen />} />
+          <Route path='/product/:id' element={<ProductDetailScreen />} />
+          <Route path='/product/:id/edit' element={<EditProductScreen />} />
         </Route>
       </Routes>
     </>

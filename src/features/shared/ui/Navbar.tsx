@@ -27,7 +27,7 @@ const Navbar = () => {
               </div>
               <nav className="hidden md:flex space-x-6">
                 <Link to="/" className="text-neutral-700 hover:text-primary-600 transition-colors font-medium">Inicio</Link>
-                <Link to="/menu" className="text-neutral-700 hover:text-primary-600 transition-colors font-medium">Menú</Link>
+                <Link to="/menu" className="text-neutral-700 hover:text-primary-600 transition-colors font-medium">Productos</Link>
                 {user ? (
                   <Link to="/profile" className="text-neutral-700 hover:text-primary-600 transition-colors font-medium">Perfil</Link>
                 ) : (
@@ -35,6 +35,9 @@ const Navbar = () => {
                     <Link to="/login" className="text-neutral-700 hover:text-primary-600 transition-colors font-medium">Iniciar Sesion</Link>
                     <Link to="/register" className="text-neutral-700 hover:text-primary-600 transition-colors font-medium">Registrarse</Link>
                   </div>
+                )}
+                {user?.role == 'admin' && (
+                  <Link to="/products" className="text-neutral-700 hover:text-primary-600 transition-colors font-medium">Gestion</Link>
                 )}
               </nav>
             </div>
@@ -69,7 +72,7 @@ const Navbar = () => {
           <div className="md:hidden bg-white border-t">
             <nav className="px-4 py-4 space-y-3">
               <Link onClick={() => setMenuOpen(false)} to="/" className="block py-2 text-neutral-700 hover:text-primary-600">Inicio</Link>
-              <Link onClick={() => setMenuOpen(false)} to="/menu" className="block py-2 text-neutral-700 hover:text-primary-600">Menú</Link>
+              <Link onClick={() => setMenuOpen(false)} to="/products" className="block py-2 text-neutral-700 hover:text-primary-600">Productos</Link>
               {user ? (
                 <Link onClick={() => setMenuOpen(false)} to="/profile" className="block py-2 text-neutral-700 hover:text-primary-600">Perfil</Link>
               ) : (
@@ -78,6 +81,9 @@ const Navbar = () => {
                   <Link onClick={() => setMenuOpen(false)} to="/register" className="block py-2 text-neutral-700 hover:text-primary-600">Registrarse</Link>
                 </div>
               )}
+              {user?.role == 'admin' && (
+                  <Link onClick={() => setMenuOpen(false)} to="/products" className="block py-2 text-neutral-700 hover:text-primary-600">Gestion</Link>
+                )}
             </nav>
           </div>
         )
