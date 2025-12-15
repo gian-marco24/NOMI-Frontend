@@ -5,6 +5,8 @@ export interface OrderItem {
   productId: string;
   quantity: number;
   price: number;
+  name: string;
+  imageURL?: string;
 }
 
 export interface Order {
@@ -13,8 +15,17 @@ export interface Order {
   items: OrderItem[];
   total: number;
   status: 'pending' | 'confirmed' | 'preparing' | 'ready' | 'delivered' | 'cancelled';
+  deliveryType: 'delivery' | 'pickup';
+  name: string;
+  email: string;
+  phone: string;
+  address?: string;
+  apartment?: string;
+  zipcode?: string;
+  notes?: string;
+  paymentMethod: string;
   paymentStatus: 'pending' | 'paid' | 'failed' | 'refunded';
-  createdAt: Timestamp;
+  createdAt?: Timestamp;
   updatedAt?: Timestamp;
 }
 

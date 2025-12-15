@@ -48,7 +48,7 @@ export const LandingScreen = () => {
                   <span>Llamar Ahora</span>
                 </button>
               </div>
-              
+
               {/* Features */}
               <div className="grid grid-cols-3 gap-4 pt-6">
                 {features.map((feature, i) => (
@@ -62,7 +62,7 @@ export const LandingScreen = () => {
                 ))}
               </div>
             </div>
-            
+
             <div className="relative">
               <div className="absolute inset-0 bg-linear-to-br from-primary-400 to-secondary-400 rounded-3xl transform rotate-6 opacity-20"></div>
               <div className="relative bg-linear-to-br from-primary-500 to-secondary-500 rounded-3xl p-8 shadow-2xl">

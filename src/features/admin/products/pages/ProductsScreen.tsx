@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { 
-  Search, 
-  Filter, 
+import {
+  Search,
+  Filter,
   Plus,
   Grid3x3,
   List
@@ -68,7 +68,7 @@ export const ProductsScreen = () => {
               <h1 className="text-3xl font-bold text-white">Productos</h1>
               <p className="text-primary-100 mt-1">Gestiona el menú de NOMI</p>
             </div>
-            <Link 
+            <Link
               to="/product/new"
               className="inline-flex items-center justify-center space-x-2 bg-white hover:bg-neutral-50 text-primary-600 px-6 py-3 rounded-lg font-semibold transition-all shadow-lg transform hover:scale-105"
             >
@@ -124,24 +124,22 @@ export const ProductsScreen = () => {
               </select>
             </div>
 
-            <div className="flex items-center space-x-2 bg-neutral-100 rounded-lg p-1">
+            <div className="hidden md:flex items-center space-x-2 bg-neutral-100 rounded-lg p-1">
               <button
                 onClick={() => setViewMode('grid')}
-                className={`p-2 rounded-lg transition-all ${
-                  viewMode === 'grid' 
-                    ? 'bg-white text-primary-600 shadow-sm' 
-                    : 'text-neutral-500 hover:text-neutral-700'
-                }`}
+                className={`cursor-pointer p-2 rounded-lg transition-all ${viewMode === 'grid'
+                  ? 'bg-white text-primary-600 shadow-sm'
+                  : 'text-neutral-500 hover:text-neutral-700'
+                  }`}
               >
                 <Grid3x3 className="w-5 h-5" />
               </button>
               <button
                 onClick={() => setViewMode('list')}
-                className={`p-2 rounded-lg transition-all ${
-                  viewMode === 'list' 
-                    ? 'bg-white text-primary-600 shadow-sm' 
-                    : 'text-neutral-500 hover:text-neutral-700'
-                }`}
+                className={`cursor-pointer p-2 rounded-lg transition-all ${viewMode === 'list'
+                  ? 'bg-white text-primary-600 shadow-sm'
+                  : 'text-neutral-500 hover:text-neutral-700'
+                  }`}
               >
                 <List className="w-5 h-5" />
               </button>
@@ -149,7 +147,7 @@ export const ProductsScreen = () => {
           </div>
         </div>
 
-        <ProductsList 
+        <ProductsList
           viewMode={viewMode}
           filteredProducts={filteredProducts}
         />

@@ -22,6 +22,13 @@ import {
 } from 'firebase/firestore';
 import { db } from '../../firebase/config';
 
+export interface BaseEntity {
+  id: string;
+  createdAt?: Timestamp;
+  updatedAt?: Timestamp;
+  [key: string]: any;
+}
+
 /**
  * Servicio de Firestore con Firebase
  * Proporciona métodos genéricos y específicos para manejar datos en Firestore
@@ -30,11 +37,11 @@ export const firestoreService = {
   /**
    * Obtiene un documento por ID de una colección
    */
-  async getDocument<T = DocumentData>(collectionName: string, documentId: string): Promise<T | null> {
+  async getDocument<T extends BaseEntity = BaseEntity>(collectionName: string, documentId: string): Promise<T | null> {
     try {
       const docRef = doc(db, collectionName, documentId);
       const docSnap = await getDoc(docRef);
-      
+
       if (docSnap.exists()) {
         return { id: docSnap.id, ...docSnap.data() } as T;
       }
@@ -47,7 +54,7 @@ export const firestoreService = {
   /**
    * Obtiene todos los documentos de una colección
    */
-  async getDocuments<T = DocumentData>(
+  async getDocuments<T extends BaseEntity = BaseEntity>(
     collectionName: string,
     constraints: QueryConstraint[] = []
   ): Promise<T[]> {
@@ -55,7 +62,7 @@ export const firestoreService = {
       const collectionRef = collection(db, collectionName);
       const q = query(collectionRef, ...constraints);
       const querySnapshot = await getDocs(q);
-      
+
       return querySnapshot.docs.map((doc) => ({
         id: doc.id,
         ...doc.data()
@@ -68,9 +75,9 @@ export const firestoreService = {
   /**
    * Crea un nuevo documento en una colección
    */
-  async createDocument<T = DocumentData>(
+  async createDocument<T extends BaseEntity = BaseEntity>(
     collectionName: string,
-    data: Omit<T, 'id'>,
+    data: Omit<T, 'id' | 'createdAt' | 'updatedAt'>,
     documentId?: string
   ): Promise<string> {
     try {
@@ -99,10 +106,10 @@ export const firestoreService = {
   /**
    * Actualiza un documento existente
    */
-  async updateDocument(
+  async updateDocument<T extends BaseEntity = BaseEntity>(
     collectionName: string,
     documentId: string,
-    data: Partial<DocumentData>
+    data: Partial<T>
   ): Promise<void> {
     try {
       const docRef = doc(db, collectionName, documentId);
@@ -136,7 +143,7 @@ export const firestoreService = {
     callback: (data: T | null) => void
   ): () => void {
     const docRef = doc(db, collectionName, documentId);
-    
+
     return onSnapshot(
       docRef,
       (docSnap) => {
@@ -163,7 +170,7 @@ export const firestoreService = {
   ): () => void {
     const collectionRef = collection(db, collectionName);
     const q = query(collectionRef, ...constraints);
-    
+
     return onSnapshot(
       q,
       (querySnapshot) => {
@@ -191,10 +198,10 @@ export const firestoreService = {
   }>): Promise<void> {
     try {
       const batch = writeBatch(db);
-      
+
       operations.forEach((op) => {
         const docRef = doc(db, op.collection, op.id);
-        
+
         switch (op.type) {
           case 'create':
             if (op.data) {
@@ -218,7 +225,7 @@ export const firestoreService = {
             break;
         }
       });
-      
+
       await batch.commit();
     } catch (error) {
       throw error;
